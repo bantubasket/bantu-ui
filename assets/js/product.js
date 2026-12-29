@@ -44,7 +44,7 @@
         const product = id ? products.find((item) => item.id === id) : products[0];
         if (!product) throw new Error('Product not found');
         const price = Number.isFinite(product.price) ? product.price : samplePrices[products.indexOf(product) % samplePrices.length];
-        ['product-name', 'product-banner-name', 'product-crumb'].forEach((name) => { document.getElementById(name).textContent = product.name; });
+        ['product-name', 'product-banner-name'].forEach((name) => { document.getElementById(name).textContent = product.name; });
         document.title = `${product.name} | Bantu Basket`;
         document.getElementById('product-code').textContent = product.id;
         document.getElementById('product-photo').alt = `Placeholder for ${product.name}`;
